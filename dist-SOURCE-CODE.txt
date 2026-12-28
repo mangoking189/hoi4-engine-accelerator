@@ -1,0 +1,10 @@
+The HOI4 Engine Accelerator Windows package is built from this repository and recursively pinned submodules.
+
+First-party repository:
+https://github.com/mangoking189/hoi4-engine-accelerator
+
+Engine backend:
+https://github.com/nsYW/HOI4-Perf-Accelerator
+Pinned source revision: a81f1939d1aa4c370b7fd9dcca429b9f94a9d059
+
+The nested SDKs are checked out at the exact gitlink revisions recorded by the pinned engine-backend commit. See NOTICE and the LICENSES directory for licences. This source bundle must accompany any redistribution of binaries to the extent required by GPL-3.0 and the other dependency licences.
