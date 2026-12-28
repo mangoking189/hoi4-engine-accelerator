@@ -88,15 +88,15 @@ foreach ($tool in @("git", "cmake", "python")) {
         throw "Required command '$tool' was not found. Install it and reopen PowerShell."
     }
 }
-if (-not (Test-Path -LiteralPath (Join-Path $upstreamRoot "CMakeLists.txt"))) {
-    throw "Upstream source is missing. Clone with --recurse-submodules or run git submodule update --init --recursive."
-}
-
 if (-not $SkipSubmoduleUpdate) {
     Write-Host "[1/7] Initializing pinned submodules..."
     Invoke-Checked -Command "git" -Arguments @("-C", $repoRoot, "submodule", "update", "--init", "--recursive")
 } else {
     Write-Host "[1/7] Skipping submodule update (CI checkout already fetched recursive submodules)."
+}
+
+if (-not (Test-Path -LiteralPath (Join-Path $upstreamRoot "CMakeLists.txt"))) {
+    throw "Upstream source is missing. Submodule initialization did not populate '$upstreamRoot'."
 }
 
 $requiredSdkFiles = @(
