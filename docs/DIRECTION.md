@@ -1,5 +1,7 @@
 # Direction and milestones
 
+> **Implementation status (2026-12-28):** The repository now has a Windows x64 build/package/install path around the pinned upstream HOI4 Performance Accelerator. It does not yet contain a project-owned Rust engine, native macOS/Linux backends, Live Tools integration, or independent in-game equivalence certification. The design below describes the longer-term direction; milestones are not claims of completed work.
+
 ## Direction
 
 - **Adopt before writing.** Copy and adapt code from both upstream projects wherever that is the shortest way, and use other existing implementations, engine findings and SDKs wherever their licence allows. Update outdated signatures. Write our own code only where nothing usable exists.
@@ -20,10 +22,10 @@ Dates are targets.
 
 | Milestone | Scope | Target |
 |---|---|---|
-| M1 Windows | The upstream plugin as it is, on game 1.20.3.0: one attach run that shows which subsystems resolve on this build, then updated signatures where they fail | Attach run 2026-12-18. Signatures by 2026-12-23 |
-| M2 One setting in Live Tools | One setting shared by Windows and macOS: `acceleration` = `off`, `testing` or `all`, default `testing`. `all` is refused in a fair campaign. Placement, removal and the refusal check follow [the architecture](../ARCHITECTURE.md) | 2026-12-23 |
+| M1 Windows | Build and package the pinned upstream backend with offline tests and PE audits; then attach to the exact installed HOI4 build and record which subsystems resolve | Build pipeline implemented; Windows CI and an in-game attach/equivalence run still required |
+| M2 One setting in Live Tools | One setting shared by Windows and macOS: `acceleration` = `off`, `testing` or `all`, default `testing`. `all` is refused in a fair campaign. Placement, removal and the refusal check follow [the architecture](../ARCHITECTURE.md) | Not implemented |
 | M3 Kit and Setup | The kit chooses acceleration automatically for long test runs. Setup offers it as an optional component in its first release after 1.0.0 | With that Setup release |
-| M4 Linux | See [Linux](#linux). The first step runs the upstream plugin under Proton | Decision by 2026-12-28 |
+| M4 Linux | See [Linux](#linux). The first step runs the upstream plugin under Proton | Not implemented; Windows x64 only at present |
 | M5 macOS | Built inside the Live Tools in-game module on macOS, starting from that module's runtime work, where the measured cost lies in its own reads and orders | Planned in January 2027 |
 
 ### Linux
