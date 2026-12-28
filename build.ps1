@@ -141,7 +141,10 @@ foreach ($path in @($pluginDll, $proxyDll, $testExe)) {
 }
 
 Write-Host "[4/7] Running the upstream offline verification suite..."
-Invoke-Checked -Command $testExe -Arguments @()
+& $testExe
+if ($LASTEXITCODE -ne 0) {
+    throw "Offline verification suite failed with exit code $LASTEXITCODE."
+}
 
 Write-Host "[5/7] Running PE import and SIMD alignment audits..."
 $pythonCheck = & python -c "import pefile, capstone"
