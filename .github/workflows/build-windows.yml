@@ -38,3 +38,13 @@ jobs:
       - name: Build, test and audit
         shell: pwsh
         run: .\build.ps1 -Profile fast -SkipSubmoduleUpdate
+
+      - name: Upload Windows x64 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoi4-engine-accelerator-windows-x64
+          path: |
+            dist/HOI4-Engine-Accelerator-win64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
