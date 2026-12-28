@@ -1,10 +1,23 @@
-HOI4 Engine Accelerator is published under the MIT licence (see LICENSE).
+# Third-party notices and licensing
 
-It builds on these upstream repositories, referenced under upstream/:
-- HOI4-Perf-Accelerator: https://github.com/nsYW/HOI4-Perf-Accelerator
+## First-party files
+The root \`LICENSE\` applies to original files in this repository only.
+
+## HOI4 Performance Accelerator
+- Source: https://github.com/nsYW/HOI4-Perf-Accelerator
+- Pinned commit: \`a81f1939d1aa4c370b7fd9dcca429b9f94a9d059\`
+- Licence: MIT (see \`upstream/HOI4-Perf-Accelerator/LICENSE\`).
+
+## Statically linked SDKs
+The following projects are included as nested Git submodules in the HOI4 Performance Accelerator source. Their pinned licences are GNU GPL version 3.0; retain each submodule's \`LICENSE\` file and comply with the applicable source-distribution obligations when distributing binaries.
+
 - algo_core: https://github.com/nsYW/algo_core
 - sig_engine: https://github.com/nsYW/sig_engine
 - engine_core: https://github.com/nsYW/engine_core
 - clausewitz_kit: https://github.com/nsYW/clausewitz_kit
 
-It also builds on the macOS shim, a fork of HOI4-Perf-Accelerator.
+## Third-party libraries
+The upstream source also vendors third-party components (including allocator and compression libraries). Their licence and notice files are maintained in the upstream source tree. A build package must not discard those notices.
+
+## Important
+The combined engine binary is not covered by the root MIT licence alone. The GPL-3.0 SDKs are linked into the plugin. Do not republish a compiled binary unless you have checked and satisfied GPL-3.0 and all third-party licence requirements, including providing the corresponding source as required.
