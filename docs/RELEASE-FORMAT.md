@@ -1,5 +1,7 @@
 # Release format
 
+> **Status:** This is the intended future format for integration with HOI4 Agentic Setup. The current branch's ZIP is an experimental local-evaluation package and does not yet emit `accelerator.json`, a verified game-build table, or a Setup-compatible release. Do not treat a successful build as a compatibility certification.
+
 HOI4 Agentic Setup installs a release only when it has this form.
 
 1. A tag `vX.Y.Z` (three numeric parts) and a GitHub release that is not a draft. A pre-release is accepted.
