@@ -182,6 +182,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot "uninstall.ps1") -Destination $packa
 Copy-Item -LiteralPath (Join-Path $repoRoot "README.md") -Destination $packageRoot
 Copy-Item -LiteralPath (Join-Path $repoRoot "LICENSE") -Destination $packageRoot
 Copy-Item -LiteralPath (Join-Path $repoRoot "NOTICE") -Destination $packageRoot
+Copy-Item -LiteralPath (Join-Path $repoRoot "dist-SOURCE-CODE.txt") -Destination $packageRoot
 
 Copy-Item -LiteralPath (Join-Path $upstreamRoot "LICENSE") -Destination (Join-Path $packageLicenses "HOI4-Perf-Accelerator-MIT.txt")
 foreach ($sdk in @("algo_core", "sig_engine", "engine_core", "clausewitz_kit")) {
@@ -190,6 +191,20 @@ foreach ($sdk in @("algo_core", "sig_engine", "engine_core", "clausewitz_kit")) 
         Copy-Item -LiteralPath $sdkLicense -Destination (Join-Path $packageLicenses "$sdk-GPL-3.0.txt")
     } else {
         throw "Expected dependency licence is missing: $sdkLicense"
+    }
+}
+
+$thirdPartyLicenses = @(
+    @{ Source = "src\third_party\mimalloc\LICENSE"; Name = "mimalloc-LICENSE.txt" },
+    @{ Source = "src\third_party\zlib-ng\LICENSE.md"; Name = "zlib-ng-LICENSE.md" },
+    @{ Source = "src\third_party\libdeflate\COPYING"; Name = "libdeflate-COPYING.txt" }
+)
+foreach ($entry in $thirdPartyLicenses) {
+    $source = Join-Path $upstreamRoot $entry.Source
+    if (Test-Path -LiteralPath $source) {
+        Copy-Item -LiteralPath $source -Destination (Join-Path $packageLicenses $entry.Name)
+    } else {
+        throw "Expected third-party licence is missing: $source"
     }
 }
 $upstreamCommit = (& git -C $upstreamRoot rev-parse HEAD).Trim()
