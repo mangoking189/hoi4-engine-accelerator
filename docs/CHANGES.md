@@ -1,5 +1,7 @@
 # What the upstream plugin changes in the game
 
+> **Version scope:** This is a historical source review of HOI4-Perf-Accelerator commit `456142f` (v1.2.2), read on 2026-12-18. The Windows build branch now pins commit `a81f193` (v1.2.4 line plus the subsequent multiplayer retry fix). Do not treat the table below as a complete audit of the newer code; inspect the pinned source before relying on individual hook behaviour.
+
 Source: HOI4-Perf-Accelerator at `456142f` (v1.2.2). Read from its README catalogue (17 groups), `config/hoi4_perf_accel.ini` (about 90 switches) and spot reads of `hoi4_frame_gov.cpp`, `hoi4_unit_ai_accel.cpp` and `plugin_main.cpp` on 2026-12-18. Upstream targets game 1.20.1 and 1.20.2.1. Game 1.20.3.0 is not named. Every hook site is found at start-up by byte patterns and call graphs, each subsystem fails closed, and the found addresses are cached per PE timestamp.
 
 "Safe by construction" means a group cannot change game state, only timing, input and output, or drawing, provided the plain game is deterministic under its own scheduler. Criterion C0 tests that.
