@@ -43,6 +43,10 @@ jobs:
         shell: pwsh
         run: .\build.ps1 -Profile fast -SkipSubmoduleUpdate
 
+      - name: Test reversible game-folder installer
+        shell: pwsh
+        run: .\tests\test_install.ps1 -PackageDir .\dist\HOI4-Engine-Accelerator
+
       - name: Upload Windows x64 package
         uses: actions/upload-artifact@v4
         with:
